@@ -516,63 +516,89 @@ export default function CheckoutPage() {
                   )}
                 </div>
 
-                <div>
-                  <label className="block text-xs label text-ink-light mb-1.5">City ({countryCities.length} available)</label>
-                  <div className="space-y-1.5">
-                    {countryCities.length > 0 && (
-                      <select
-                        aria-label="Select city"
-                        value={
-                          countryCities.some((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase())
-                            ? countryCities.find((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase()).name
-                            : '__custom__'
-                        }
-                        onChange={(e) => {
-                          if (e.target.value !== '__custom__') handleCitySelect(e.target.value);
-                        }}
-                        className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
-                      >
-                        <option value="__custom__">Select from all cities ({countryCities.length})...</option>
-                        {countryCities.slice(0, 1500).map((c, idx) => (
-                          <option key={`${c.name}-${c.stateCode}-${idx}`} value={c.name}>
-                            {c.name} ({c.stateCode})
-                          </option>
-                        ))}
-                      </select>
-                    )}
-                    <input
-                      type="text"
-                      required
-                      value={customer.city}
-                      onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
-                      placeholder="City"
-                      className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                    />
+                <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs label text-ink-light mb-1.5">State / Region ({countryStates.length})</label>
+                    <div className="space-y-1.5">
+                      {countryStates.length > 0 && (
+                        <select
+                          aria-label="Select state"
+                          value={selectedStateObj ? selectedStateObj.name : '__custom__'}
+                          onChange={(e) => {
+                            if (e.target.value !== '__custom__') {
+                              handleStateChange(e.target.value);
+                              setCustomer((prev) => ({ ...prev, city: '' }));
+                            }
+                          }}
+                          className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
+                        >
+                          <option value="__custom__">Select a state ({countryStates.length})...</option>
+                          {countryStates.map((st) => (
+                            <option key={st.isoCode} value={st.name}>
+                              {st.name} ({st.isoCode})
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                      <input
+                        type="text"
+                        required
+                        value={customer.state}
+                        onChange={(e) => handleStateChange(e.target.value)}
+                        placeholder="State / Region"
+                        className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs label text-ink-light mb-1.5">
+                      City ({countryCities.length} {selectedStateObj ? `in ${selectedStateObj.isoCode}` : 'available'})
+                    </label>
+                    <div className="space-y-1.5">
+                      {countryCities.length > 0 && (
+                        <select
+                          aria-label="Select city"
+                          value={
+                            countryCities.some((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase())
+                              ? countryCities.find((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase()).name
+                              : '__custom__'
+                          }
+                          onChange={(e) => {
+                            if (e.target.value !== '__custom__') handleCitySelect(e.target.value);
+                          }}
+                          className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
+                        >
+                          <option value="__custom__">Select a city ({countryCities.length})...</option>
+                          {countryCities.slice(0, 1500).map((c, idx) => (
+                            <option key={`${c.name}-${c.stateCode}-${idx}`} value={c.name}>
+                              {c.name} ({c.stateCode})
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                      <input
+                        type="text"
+                        required
+                        value={customer.city}
+                        onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                        placeholder="City"
+                        className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs label text-ink-light mb-1.5">State / Region</label>
-                    <input
-                      type="text"
-                      required
-                      value={customer.state}
-                      onChange={(e) => handleStateChange(e.target.value)}
-                      placeholder="State"
-                      className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs label text-ink-light mb-1.5">{activeCountry.postalLabel}</label>
-                    <input
-                      type="text"
-                      required
-                      value={customer.zip}
-                      onChange={(e) => handlePostalChange(e.target.value)}
-                      placeholder="PIN / ZIP"
-                      className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                    />
-                  </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs label text-ink-light mb-1.5">{activeCountry.postalLabel}</label>
+                  <input
+                    type="text"
+                    required
+                    value={customer.zip}
+                    onChange={(e) => handlePostalChange(e.target.value)}
+                    placeholder="PIN / ZIP"
+                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                  />
                 </div>
                 {pinMatchedState && (
                   <div className="sm:col-span-2 flex items-center gap-1.5 text-xs text-honey">
