@@ -148,7 +148,7 @@ export default function ModalsAndWidgets() {
                   </span>
                 </div>
                 <p className="text-xs text-ink-light">
-                  PayPal Only Accepted · Dispatched from Austin, TX
+                  PayPal Only Accepted · Shipped directly from Yemen
                 </p>
                 <Link
                   to="/checkout"
