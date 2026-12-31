@@ -50,7 +50,7 @@ export default function ModalsAndWidgets() {
       { from: 'user', text: msg },
       {
         from: 'bot',
-        text: 'Thanks for messaging Wadi Gold! Our Austin team will follow up shortly, or reach us at hello@wadigoldhoney.com / (800) 555-0194.',
+        text: 'Thanks for messaging Wadi Gold! Our Austin team will follow up shortly, or reach us at care@goldenhiveaustin.com / (512) 489-7310.',
       },
     ]);
     setChatInput('');
