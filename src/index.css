@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0f0b07;
+  --color-bg-accent: #17110b;
+  --color-bg-warm: #1f170e;
+  --color-honey-band: #161009;
+  --color-close-top: #1c140b;
+  --color-close-bottom: #120d07;
+  --color-close-line: #f5b02740;
+
+  --color-inverse-bg-accent: #090604;
+  --color-inverse-bg: #1a120b;
+
+  --color-ink-dark: #faf3e6;
+  --color-ink: #d6c7b2;
+  --color-ink-light: #a69580;
+  --color-ink-faint: #6f6150;
+  --color-inverse-ink: #ffffff;
+  --color-inverse-ink-light: #d6c7b2;
+
+  --color-primary: #f5b027;
+  --color-primary-hover: #ffca52;
+  --color-primary-fade: #f5b0271a;
+  --color-primary-fade-hover: #f5b02729;
+
+  --color-honey: #f5b027;
+  --color-honey-wash: #f5b02724;
+  --color-star: #f5b027;
+
+  --color-rule: #f5b02729;
+  --color-a10: #f5b0271a;
+  --color-a20: #f5b02733;
+  --color-a35: #f5b02759;
+  --color-a50: #f5b02780;
+
+  --font-heading: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Arabic", sans-serif;
+
+  --radius-control: 0.25rem;
+  --radius-card: 0.625rem;
+
+  --shadow-card: 0 2px 10px #00000066, 0 12px 32px -12px #f5b0271f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    color: var(--color-ink-dark);
+  }
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 0.71rem + 0.18vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.083em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.container-site {
+  max-width: 82.5rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-site {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-inline: 2.5rem;
+  }
+}
+
+.section-pad {
+  padding-block: clamp(2.25rem, 1.55rem + 3vw, 3.5rem);
+}
+
+.honeycomb {
+  position: relative;
+  isolation: isolate;
+}
+
+.honeycomb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-honey);
+  opacity: 0.09;
+  pointer-events: none;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45.03' height='78' viewBox='0 0 45.03 78'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.1' d='M22.515 0v13M0 26l22.515-13L45.03 26v26L22.515 65 0 52V26zm22.515 39v13M0 0l22.515 13L45.03 0M0 78l22.515-13L45.03 78'/%3E%3C/svg%3E");
+  mask-size: 45.03px 78px;
+  mask-repeat: repeat;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45.03' height='78' viewBox='0 0 45.03 78'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.1' d='M22.515 0v13M0 26l22.515-13L45.03 26v26L22.515 65 0 52V26zm22.515 39v13M0 0l22.515 13L45.03 0M0 78l22.515-13L45.03 78'/%3E%3C/svg%3E");
+  -webkit-mask-size: 45.03px 78px;
+  -webkit-mask-repeat: repeat;
+}
+
+.on-dark {
+  background-color: var(--color-inverse-bg-accent);
+  color: var(--color-inverse-ink-light);
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4 {
+  color: var(--color-inverse-ink);
+}
