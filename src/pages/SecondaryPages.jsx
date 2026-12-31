@@ -32,21 +32,21 @@ export function GiftsPage() {
               title: 'Marib Comb (250g)',
               price: 84.0,
               desc: 'Golden highland honey with a hand-cut slab of raw comb inside.',
-              to: '/products/marib-comb-sidr-honey',
+              to: '/products/marib-comb-honey',
             },
             {
               tier: 'Signature',
               title: 'Doan Reserve (500g)',
               price: 144.0,
               desc: 'Our flagship Wadi Doan harvest in an embossed cream gift box.',
-              to: '/products/doan-reserve-sidr-honey',
+              to: '/products/doan-reserve-honey',
             },
             {
               tier: 'Collector Flight',
               title: 'Three-Wadi Tasting Flight (3 × 500g)',
               price: 409.0,
               desc: 'All three valleys arranged in a walnut & cream presentation box.',
-              to: '/tasting-set',
+              to: '/flight',
             },
           ].map((g) => (
             <div key={g.tier} className="border border-rule rounded-card p-6 flex flex-col justify-between gap-4 bg-bg-accent/50">
@@ -75,7 +75,7 @@ export function GiftsPage() {
             onClick={() =>
               addToCart({
                 id: 'bulk-doan',
-                slug: 'bulk-sidr-honey',
+                slug: 'wholesale',
                 name: '7 kg Doan Reserve Tin',
                 fullTitle: BULK_GALLON.name,
                 variantId: '7kg',
@@ -105,7 +105,7 @@ export function BulkPage() {
         <div className="space-y-3">
           <p className="label text-primary">Wholesale &amp; Culinary Supply</p>
           <h1 className="font-heading text-ink-dark" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
-            Bulk Yemeni Sidr honey — 7 kg harvest tins
+            Bulk Yemeni reserve honey — 7 kg harvest tins
           </h1>
           <p className="text-base text-ink leading-relaxed">
             Food-grade 7 kg (15.4 lb) harvest tins of Doan Reserve, Marib Comb, or Haraz Highland. {BULK_GALLON.deliveryNote}.
@@ -141,7 +141,7 @@ export function BulkPage() {
               onClick={() =>
                 addToCart({
                   id: `bulk-${valley.toLowerCase().replace(/\s+/g, '-')}`,
-                  slug: 'bulk-sidr-honey',
+                  slug: 'wholesale',
                   name: `${valley} 7 kg Tin`,
                   fullTitle: `Wadi Gold — ${valley} 7 kg Tin`,
                   variantId: '7kg',
@@ -173,7 +173,7 @@ export function OriginPage() {
             Three Yemeni valleys, untouched by irrigation
           </h1>
           <p className="text-base text-ink leading-relaxed">
-            In Wadi Doan, Marib, and Haraz, ancient Sidr trees draw moisture solely from seasonal mountain rain — producing a thicker, more aromatic honey than irrigated groves anywhere else.
+            In Wadi Doan, Marib, and Haraz, ancient mountain trees draw moisture solely from seasonal rain — producing a thicker, more aromatic honey than irrigated groves anywhere else.
           </p>
           <button
             type="button"
