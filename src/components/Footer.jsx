@@ -14,7 +14,7 @@ export default function Footer() {
           <div className="space-y-3">
             <h3 className="font-heading text-xl text-honey tracking-wide">Wadi Gold</h3>
             <p className="text-inverse-ink-light leading-relaxed max-w-sm">
-              Single-valley raw Sidr honey from Wadi Doan, Marib, and Haraz. Independently lab-verified
+              Single-valley raw mountain honey from Wadi Doan, Marib, and Haraz. Independently lab-verified
               and dispatched fresh from our climate-controlled Austin, Texas warehouse.
             </p>
           </div>
@@ -64,12 +64,12 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>© 2026 Wadi Gold Honey LLC · Austin, TX</span>
               <span>·</span>
-              <a href="mailto:hello@wadigoldhoney.com" className="hover:text-honey underline underline-offset-2">
-                hello@wadigoldhoney.com
+              <a href="mailto:care@goldenhiveaustin.com" className="hover:text-honey underline underline-offset-2">
+                care@goldenhiveaustin.com
               </a>
               <span>·</span>
-              <a href="tel:+18005550194" className="hover:text-honey">
-                (800) 555-0194
+              <a href="tel:+15124897310" className="hover:text-honey">
+                (512) 489-7310
               </a>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -77,7 +77,7 @@ export default function Footer() {
                 PayPal Only Accepted
               </span>
               <Link
-                to="/how-we-vet-our-honey#only"
+                to="/testing#only"
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-rule text-[11px] text-white/90 hover:border-honey/60"
               >
                 <span>Direct from Austin, TX</span>
