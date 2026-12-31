@@ -104,7 +104,7 @@ export default function Header() {
 
           <Link
             to="/track-order"
-            className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-control border border-honey/50 text-xs font-medium text-honey hover:bg-honey-wash transition-colors"
+            className="inline-flex items-center px-3 py-1.5 rounded-control border border-honey/50 text-xs font-medium text-honey hover:bg-honey-wash transition-colors whitespace-nowrap"
           >
             Track Order
           </Link>
