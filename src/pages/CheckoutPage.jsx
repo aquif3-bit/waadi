@@ -114,9 +114,24 @@ export default function CheckoutPage() {
 
   const handlePayPalCheckout = (e) => {
     e.preventDefault();
+    const orderId = `WG-${Math.floor(100000 + Math.random() * 900000)}`;
+    try {
+      const existing = JSON.parse(localStorage.getItem('wg_saved_orders_v1') || '[]');
+      existing.unshift({
+        orderNumber: orderId,
+        customer: { ...customer },
+        total: cartSubtotal,
+        status: 'Order Confirmed — Preparing for Dispatch',
+        createdAt: new Date().toLocaleDateString(),
+      });
+      localStorage.setItem('wg_saved_orders_v1', JSON.stringify(existing.slice(0, 20)));
+    } catch {
+      // ignore
+    }
     const mappedItems = cart.map(mapToGiftingItem);
     const params = new URLSearchParams({
       from: 'wadigold',
+      order: orderId,
       items: JSON.stringify(mappedItems),
       fullName: customer.fullName,
       email: customer.email,
