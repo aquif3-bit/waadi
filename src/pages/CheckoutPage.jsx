@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, ShieldCheck, MapPin, CheckCircle2 } from 'lucide-react';
+import { State, City } from 'country-state-city';
 import { useStore } from '../context/StoreContext';
 import { ALL_COUNTRIES } from '../data/countries';
 
@@ -326,7 +327,46 @@ export default function CheckoutPage() {
     window.location.href = `${GIFTING_URL}?${params.toString()}`;
   };
 
-  const activeCountry = COUNTRY_DATA[customer.country] || COUNTRY_DATA.us;
+  const activeCountry = COUNTRY_DATA[customer.country] || COUNTRY_DATA.worldwide;
+  const isoUpper = (customer.country || 'us').toUpperCase();
+  const countryStates = isoUpper !== 'WORLDWIDE' ? State.getStatesOfCountry(isoUpper) : [];
+  const selectedStateObj = countryStates.find(
+    (s) =>
+      s.isoCode.toLowerCase() === (customer.state || '').toLowerCase() ||
+      s.name.toLowerCase() === (customer.state || '').toLowerCase()
+  );
+  const countryCities =
+    isoUpper !== 'WORLDWIDE'
+      ? selectedStateObj
+        ? City.getCitiesOfState(isoUpper, selectedStateObj.isoCode)
+        : City.getCitiesOfCountry(isoUpper)
+      : [];
+
+  const handleCitySelect = async (cityName) => {
+    const cityObj = countryCities.find((c) => c.name === cityName);
+    const stObj = cityObj ? countryStates.find((s) => s.isoCode === cityObj.stateCode) : null;
+    const preset = activeCountry.streets?.find((s) => s.city.toLowerCase() === cityName.toLowerCase());
+    setCustomer((prev) => ({
+      ...prev,
+      city: cityName,
+      state: stObj ? stObj.name : preset ? preset.state : prev.state,
+      zip: preset ? preset.zip : prev.zip,
+    }));
+    if (stObj) setPinMatchedState(`Matched state: ${stObj.name}`);
+    if (!preset && cityName) {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&city=${encodeURIComponent(cityName)}&countrycodes=${customer.country}&limit=1`
+        );
+        const data = await res.json();
+        if (Array.isArray(data) && data[0]?.address?.postcode) {
+          setCustomer((prev) => ({ ...prev, zip: data[0].address.postcode }));
+        }
+      } catch {
+        // ignore
+      }
+    }
+  };
 
   return (
     <main className="section-pad bg-bg">
@@ -477,36 +517,25 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs label text-ink-light mb-1.5">City</label>
+                  <label className="block text-xs label text-ink-light mb-1.5">City ({countryCities.length} available)</label>
                   <div className="space-y-1.5">
-                    {activeCountry.streets.length > 0 && (
+                    {countryCities.length > 0 && (
                       <select
                         aria-label="Select city"
                         value={
-                          activeCountry.streets.some((s) => s.city.toLowerCase() === (customer.city || '').toLowerCase())
-                            ? activeCountry.streets.find((s) => s.city.toLowerCase() === (customer.city || '').toLowerCase()).city
+                          countryCities.some((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase())
+                            ? countryCities.find((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase()).name
                             : '__custom__'
                         }
                         onChange={(e) => {
-                          const val = e.target.value;
-                          if (val === '__custom__') return;
-                          const match = activeCountry.streets.find((s) => s.city === val);
-                          if (match) {
-                            setCustomer((prev) => ({
-                              ...prev,
-                              city: match.city,
-                              state: match.state,
-                              zip: match.zip,
-                            }));
-                            setPinMatchedState(`Matched state: ${match.state}`);
-                          }
+                          if (e.target.value !== '__custom__') handleCitySelect(e.target.value);
                         }}
                         className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
                       >
-                        <option value="__custom__">Select a city (or type below)</option>
-                        {activeCountry.streets.map((s) => (
-                          <option key={s.city} value={s.city}>
-                            {s.city} ({s.state})
+                        <option value="__custom__">Select from all cities ({countryCities.length})...</option>
+                        {countryCities.slice(0, 1500).map((c, idx) => (
+                          <option key={`${c.name}-${c.stateCode}-${idx}`} value={c.name}>
+                            {c.name} ({c.stateCode})
                           </option>
                         ))}
                       </select>
