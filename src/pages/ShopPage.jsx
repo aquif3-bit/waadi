@@ -19,7 +19,7 @@ export default function ShopPage() {
             Single-valley Yemeni honey, bottled raw
           </h1>
           <p className="text-base text-ink leading-relaxed">
-            Cold-spun from rain-fed groves in Wadi Doan, Marib, and Haraz — lab-verified and shipped from Austin, TX.
+            Cold-spun from rain-fed groves in Wadi Doan, Marib, and Haraz — lab-verified and shipped directly from Yemen.
           </p>
         </div>
 
