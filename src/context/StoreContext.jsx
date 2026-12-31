@@ -9,8 +9,10 @@ const SYNC_CHANNEL = 'wadi_gold_live_sync';
 const DEFAULT_CONFIG = {
   navLinks: NAV_LINKS.map((l, idx) => ({ id: `nav-${idx}`, ...l, enabled: true })),
   products: PRODUCTS.map((p) => ({ ...p, enabled: true })),
-  paypalEmail: 'payments@wadigoldhoney.com',
-  paypalMeUrl: 'https://www.paypal.com/paypalme/wadigoldhoney',
+  paypalEmail: 'billing@goldenhiveaustin.com',
+  paypalMeUrl: 'https://www.paypal.com/paypalme/goldenhiveaustin',
+  adminUsername: 'admin',
+  adminPassword: 'password',
 };
 
 function loadSavedConfig() {
@@ -23,6 +25,8 @@ function loadSavedConfig() {
       products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_CONFIG.products,
       paypalEmail: parsed.paypalEmail || DEFAULT_CONFIG.paypalEmail,
       paypalMeUrl: parsed.paypalMeUrl || DEFAULT_CONFIG.paypalMeUrl,
+      adminUsername: parsed.adminUsername || DEFAULT_CONFIG.adminUsername,
+      adminPassword: parsed.adminPassword || DEFAULT_CONFIG.adminPassword,
     };
   } catch {
     return DEFAULT_CONFIG;
