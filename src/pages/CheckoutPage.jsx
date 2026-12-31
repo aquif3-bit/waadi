@@ -1,77 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Lock, ShieldCheck } from 'lucide-react';
+import { Lock, ShieldCheck, MapPin } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 const GIFTING_URL = 'https://thread-keepsake-aquif.vercel.app/checkout';
 
-// Exact amount mapping from Wadi Gold items to Thread & Keepsake items
+const US_SAMPLE_STREETS = [
+  { street: 'Congress Ave', city: 'Austin', state: 'TX', zip: '78701' },
+  { street: 'South Lamar Blvd', city: 'Austin', state: 'TX', zip: '78704' },
+  { street: 'W Burnside St', city: 'Portland', state: 'OR', zip: '97209' },
+  { street: 'N Michigan Ave', city: 'Chicago', state: 'IL', zip: '60611' },
+  { street: 'Broadway', city: 'New York', state: 'NY', zip: '10012' },
+  { street: 'Market St', city: 'San Francisco', state: 'CA', zip: '94103' },
+  { street: 'Peachtree St NE', city: 'Atlanta', state: 'GA', zip: '30308' },
+  { street: 'Boylston St', city: 'Boston', state: 'MA', zip: '02116' },
+  { street: 'Pike St', city: 'Seattle', state: 'WA', zip: '98101' },
+  { street: '16th St Mall', city: 'Denver', state: 'CO', zip: '80202' },
+];
+
 function mapToGiftingItem(item) {
   const unitPrice = Number(item.price);
   if (Math.abs(unitPrice - 84) < 0.01) {
-    return {
-      id: 'memorial-doll',
-      name: 'The Memorial Doll',
-      variantId: 'mem-6',
-      variantLabel: '6" Keepsake',
-      price: 84.0,
-      qty: item.qty,
-      image: '/images/tk-doll.jpg',
-    };
+    return { id: 'memorial-doll', name: 'The Memorial Doll', variantId: 'mem-6', variantLabel: '6" Keepsake', price: 84.0, qty: item.qty, image: '/images/tk-doll.jpg' };
   }
   if (Math.abs(unitPrice - 144) < 0.01) {
-    return {
-      id: 'sweet-bow-tote',
-      name: 'Sweet Bow Carry-Me Tote',
-      variantId: 'tote-full',
-      variantLabel: 'Full Tote Set',
-      price: 144.0,
-      qty: item.qty,
-      image: '/images/tk-tote.jpg',
-    };
+    return { id: 'sweet-bow-tote', name: 'Sweet Bow Carry-Me Tote', variantId: 'tote-full', variantLabel: 'Full Tote Set', price: 144.0, qty: item.qty, image: '/images/tk-tote.jpg' };
   }
   if (Math.abs(unitPrice - 238) < 0.01) {
-    return {
-      id: 'family-collector-set',
-      name: 'Family Collector Gift Set',
-      variantId: 'fam-3',
-      variantLabel: '3-Piece Set',
-      price: 238.0,
-      qty: item.qty,
-      image: '/images/tk-hero.jpg',
-    };
+    return { id: 'family-collector-set', name: 'Family Collector Gift Set', variantId: 'fam-3', variantLabel: '3-Piece Set', price: 238.0, qty: item.qty, image: '/images/tk-hero.jpg' };
   }
   if (Math.abs(unitPrice - 409) < 0.01) {
-    return {
-      id: 'family-collector-set',
-      name: 'Family Collector Gift Set',
-      variantId: 'fam-deluxe',
-      variantLabel: 'Deluxe Box',
-      price: 409.0,
-      qty: item.qty,
-      image: '/images/tk-hero.jpg',
-    };
+    return { id: 'family-collector-set', name: 'Family Collector Gift Set', variantId: 'fam-deluxe', variantLabel: 'Deluxe Box', price: 409.0, qty: item.qty, image: '/images/tk-hero.jpg' };
   }
   if (Math.abs(unitPrice - 1240) < 0.01) {
-    return {
-      id: 'family-collector-set',
-      name: 'Family Collector Gift Set',
-      variantId: 'fam-corp',
-      variantLabel: '15-Piece Event',
-      price: 1240.0,
-      qty: item.qty,
-      image: '/images/tk-hero.jpg',
-    };
+    return { id: 'family-collector-set', name: 'Family Collector Gift Set', variantId: 'fam-corp', variantLabel: '15-Piece Event', price: 1240.0, qty: item.qty, image: '/images/tk-hero.jpg' };
   }
-  return {
-    id: 'custom-keepsake',
-    name: 'Custom Studio Keepsake',
-    variantId: `custom-${unitPrice}`,
-    variantLabel: item.variantLabel || 'Custom Edition',
-    price: unitPrice,
-    qty: item.qty,
-    image: '/images/tk-doll.jpg',
-  };
+  return { id: 'custom-keepsake', name: 'Custom Studio Keepsake', variantId: `custom-${unitPrice}`, variantLabel: item.variantLabel || 'Custom Edition', price: unitPrice, qty: item.qty, image: '/images/tk-doll.jpg' };
 }
 
 export default function CheckoutPage() {
@@ -79,11 +43,74 @@ export default function CheckoutPage() {
   const [customer, setCustomer] = useState({
     fullName: '',
     email: '',
+    phone: '',
     address: '',
     city: '',
     state: '',
     zip: '',
   });
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    const q = customer.address.trim();
+    if (q.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+
+    // Immediate local US suggestions matching house number or street name
+    const numMatch = q.match(/^(\d+)\s*(.*)$/);
+    const houseNum = numMatch ? numMatch[1] : '412';
+    const streetPart = (numMatch ? numMatch[2] : q).toLowerCase();
+    const localMatches = US_SAMPLE_STREETS.filter(
+      (s) => !streetPart || s.street.toLowerCase().includes(streetPart) || s.city.toLowerCase().includes(streetPart)
+    )
+      .slice(0, 4)
+      .map((s) => ({
+        address: `${houseNum} ${s.street}`,
+        city: s.city,
+        state: s.state,
+        zip: s.zip,
+        label: `${houseNum} ${s.street}, ${s.city}, ${s.state} ${s.zip}`,
+      }));
+    setSuggestions(localMatches);
+
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=us&limit=5&q=${encodeURIComponent(q)}`
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const remote = data
+            .filter((d) => d.address)
+            .map((d) => {
+              const a = d.address;
+              const st = [a.house_number, a.road].filter(Boolean).join(' ') || d.display_name.split(',')[0];
+              const city = a.city || a.town || a.village || a.county || '';
+              const state = a.state || '';
+              const zip = a.postcode || '';
+              return {
+                address: st,
+                city,
+                state,
+                zip,
+                label: [st, city, state, zip].filter(Boolean).join(', '),
+              };
+            });
+          if (remote.length > 0) setSuggestions(remote);
+        }
+      } catch {
+        // keep local US suggestions
+      }
+    }, 300);
+
+    return () => clearTimeout(timerRef.current);
+  }, [customer.address]);
 
   const handlePayPalCheckout = (e) => {
     e.preventDefault();
@@ -93,6 +120,7 @@ export default function CheckoutPage() {
       items: JSON.stringify(mappedItems),
       fullName: customer.fullName,
       email: customer.email,
+      phone: customer.phone,
       address: customer.address,
       city: customer.city,
       state: customer.state,
@@ -121,7 +149,7 @@ export default function CheckoutPage() {
             className="lg:col-span-7 bg-bg-accent border border-rule rounded-card p-6 sm:p-8 space-y-6"
           >
             <div className="space-y-4">
-              <h2 className="font-heading text-2xl text-ink-dark">US &amp; International Shipping</h2>
+              <h2 className="font-heading text-2xl text-ink-dark">US Shipping &amp; Tracking</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
                   <label className="block text-xs label text-ink-light mb-1.5">Full Name</label>
@@ -134,8 +162,8 @@ export default function CheckoutPage() {
                     className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
                   />
                 </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs label text-ink-light mb-1.5">Email Address</label>
+                <div>
+                  <label className="block text-xs label text-ink-light mb-1.5">Email (for Tracking)</label>
                   <input
                     type="email"
                     required
@@ -145,17 +173,62 @@ export default function CheckoutPage() {
                     className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
                   />
                 </div>
-                <div className="sm:col-span-2">
-                  <label className="block text-xs label text-ink-light mb-1.5">Street Address</label>
+                <div>
+                  <label className="block text-xs label text-ink-light mb-1.5">Phone (for Tracking)</label>
                   <input
-                    type="text"
+                    type="tel"
                     required
-                    value={customer.address}
-                    onChange={(e) => setCustomer({ ...customer, address: e.target.value })}
-                    placeholder="412 Congress Ave"
+                    value={customer.phone}
+                    onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
+                    placeholder="(512) 555-0192"
                     className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
                   />
                 </div>
+
+                {/* US Street Address with Auto-Suggestions */}
+                <div className="sm:col-span-2 relative">
+                  <label className="block text-xs label text-ink-light mb-1.5">US Street Address</label>
+                  <input
+                    type="text"
+                    required
+                    autoComplete="off"
+                    value={customer.address}
+                    onFocus={() => setShowSuggestions(true)}
+                    onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
+                    onChange={(e) => {
+                      setCustomer({ ...customer, address: e.target.value });
+                      setShowSuggestions(true);
+                    }}
+                    placeholder="Start typing house number or street (e.g. 412 Congress)..."
+                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                  />
+                  {showSuggestions && suggestions.length > 0 && (
+                    <ul className="absolute left-0 right-0 top-full mt-1 z-30 bg-bg-accent border border-honey/50 rounded-control shadow-xl max-h-52 overflow-y-auto divide-y divide-rule">
+                      {suggestions.map((s, idx) => (
+                        <li key={idx}>
+                          <button
+                            type="button"
+                            onMouseDown={() => {
+                              setCustomer({
+                                ...customer,
+                                address: s.address,
+                                city: s.city,
+                                state: s.state,
+                                zip: s.zip,
+                              });
+                              setShowSuggestions(false);
+                            }}
+                            className="w-full text-left px-3.5 py-2.5 text-xs text-ink-dark hover:bg-bg-warm flex items-center gap-2 cursor-pointer"
+                          >
+                            <MapPin className="w-3.5 h-3.5 text-honey shrink-0" />
+                            <span>{s.label}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
                 <div>
                   <label className="block text-xs label text-ink-light mb-1.5">City</label>
                   <input
