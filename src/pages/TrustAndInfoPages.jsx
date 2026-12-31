@@ -151,47 +151,120 @@ export function CartPage() {
 }
 
 export function TrackOrderPage() {
-  const [orderInput, setOrderInput] = React.useState('');
-  const [checked, setChecked] = React.useState(false);
+  const [queryInput, setQueryInput] = React.useState('');
+  const [foundOrders, setFoundOrders] = React.useState([]);
+  const [searched, setSearched] = React.useState(false);
+  const [savedNoticeId, setSavedNoticeId] = React.useState('');
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const clean = queryInput.trim().toLowerCase();
+    if (!clean) return;
+    setSearched(true);
+    setSavedNoticeId('');
+    try {
+      const list = JSON.parse(localStorage.getItem('wg_saved_orders_v1') || '[]');
+      const matches = list.filter(
+        (o) =>
+          o.orderNumber.toLowerCase() === clean ||
+          (o.customer?.email || '').toLowerCase() === clean
+      );
+      setFoundOrders(matches);
+    } catch {
+      setFoundOrders([]);
+    }
+  };
 
   return (
     <main className="section-pad bg-bg min-h-[65vh]">
-      <div className="container-site max-w-xl space-y-6">
+      <div className="container-site max-w-2xl space-y-6">
         <div className="space-y-2">
           <p className="label text-honey">Order Tracking</p>
           <h1 className="font-heading text-3xl text-ink-dark">Track Your Order</h1>
-          <p className="text-sm text-ink">Enter your order number to check shipment status.</p>
+          <p className="text-sm text-ink">
+            Search past orders using your <strong>Order ID</strong> (e.g. WG-123456) or <strong>Email Address</strong>.
+          </p>
         </div>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setChecked(true);
-          }}
-          className="flex gap-2.5"
-        >
+
+        <form onSubmit={handleSearch} className="flex gap-2.5 bg-bg-accent p-4 rounded-card border border-rule">
           <input
             type="text"
             required
-            value={orderInput}
-            onChange={(e) => setOrderInput(e.target.value)}
-            placeholder="Order Number (e.g. ORD-123456)"
-            className="flex-1 bg-bg-accent border border-rule rounded-control px-4 py-2.5 text-sm text-ink-dark"
+            value={queryInput}
+            onChange={(e) => setQueryInput(e.target.value)}
+            placeholder="Enter Order ID (WG-XXXXXX) or Email Address"
+            className="flex-1 bg-bg border border-rule rounded-control px-4 py-2.5 text-sm text-ink-dark"
           />
           <button
             type="submit"
             className="bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label px-6 py-2.5 rounded-control cursor-pointer"
           >
-            Track
+            Search
           </button>
         </form>
-        {checked && (
-          <div className="bg-bg-accent border border-rule rounded-card p-5 text-sm text-ink-dark space-y-1">
-            <div className="font-medium text-honey">Order #{orderInput.toUpperCase()}</div>
-            <p className="text-ink-light">
-              Status: Confirmed &amp; queued for dispatch. For live updates, contact care@goldenhiveaustin.com or (512) 489-7310.
-            </p>
+
+        {searched && foundOrders.length === 0 && (
+          <div className="bg-bg-accent border border-rule rounded-card p-5 text-sm text-ink-light text-center">
+            No past orders found for <strong className="text-ink-dark">{queryInput}</strong>.
           </div>
         )}
+
+        {foundOrders.map((ord) => (
+          <div key={ord.orderNumber} className="bg-bg-accent border border-rule rounded-card p-6 space-y-4">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <span className="font-heading text-xl text-honey">Order ID: #{ord.orderNumber}</span>
+                {ord.createdAt && <span className="text-xs text-ink-light ml-2">Placed {ord.createdAt}</span>}
+              </div>
+              <span className="px-3 py-1 rounded-full bg-honey-wash text-honey text-xs font-semibold">
+                {ord.status}
+              </span>
+            </div>
+            <div className="text-sm text-ink space-y-1">
+              <div><strong className="text-ink-dark">Tracking Email:</strong> {ord.customer?.email}</div>
+              <div><strong className="text-ink-dark">Tracking Phone:</strong> {ord.customer?.phone}</div>
+            </div>
+            <div className="pt-3 border-t border-rule space-y-2">
+              <label className="block text-xs label text-ink-light">Modify Delivery Address</label>
+              <input
+                type="text"
+                value={ord.customer?.address || ''}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setFoundOrders((prev) =>
+                    prev.map((item) =>
+                      item.orderNumber === ord.orderNumber
+                        ? { ...item, customer: { ...item.customer, address: val } }
+                        : item
+                    )
+                  );
+                }}
+                className="w-full bg-bg border border-rule rounded-control px-3.5 py-2 text-sm text-ink-dark"
+              />
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    try {
+                      const list = JSON.parse(localStorage.getItem('wg_saved_orders_v1') || '[]');
+                      const next = list.map((o) => (o.orderNumber === ord.orderNumber ? ord : o));
+                      localStorage.setItem('wg_saved_orders_v1', JSON.stringify(next));
+                      setSavedNoticeId(ord.orderNumber);
+                    } catch {
+                      // ignore
+                    }
+                  }}
+                  className="bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label px-4 py-2 rounded-control cursor-pointer"
+                >
+                  Save Updated Address
+                </button>
+                {savedNoticeId === ord.orderNumber && (
+                  <span className="text-xs font-medium text-honey">Address updated!</span>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </main>
   );
