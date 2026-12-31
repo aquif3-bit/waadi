@@ -342,7 +342,7 @@ export default function CheckoutPage() {
 
                 <div className="pt-3 border-t border-rule space-y-2 text-sm">
                   <div className="flex justify-between text-ink-light">
-                    <span>Shipping (Austin, TX)</span>
+                    <span>International Shipping (from Yemen)</span>
                     <span className="text-honey">Free</span>
                   </div>
                   <div className="flex justify-between items-baseline pt-2 border-t border-rule">
