@@ -103,11 +103,10 @@ export default function Header() {
           </div>
 
           <Link
-            to="/account"
-            className="p-2 text-ink-dark hover:text-primary transition-colors"
-            aria-label="Account"
+            to="/track-order"
+            className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-control border border-honey/50 text-xs font-medium text-honey hover:bg-honey-wash transition-colors"
           >
-            <User className="w-[18px] h-[18px]" strokeWidth={1.75} />
+            Track Order
           </Link>
 
           <button
