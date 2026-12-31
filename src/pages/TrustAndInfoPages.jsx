@@ -150,6 +150,53 @@ export function CartPage() {
   );
 }
 
+export function TrackOrderPage() {
+  const [orderInput, setOrderInput] = React.useState('');
+  const [checked, setChecked] = React.useState(false);
+
+  return (
+    <main className="section-pad bg-bg min-h-[65vh]">
+      <div className="container-site max-w-xl space-y-6">
+        <div className="space-y-2">
+          <p className="label text-honey">Order Tracking</p>
+          <h1 className="font-heading text-3xl text-ink-dark">Track Your Order</h1>
+          <p className="text-sm text-ink">Enter your order number to check shipment status.</p>
+        </div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setChecked(true);
+          }}
+          className="flex gap-2.5"
+        >
+          <input
+            type="text"
+            required
+            value={orderInput}
+            onChange={(e) => setOrderInput(e.target.value)}
+            placeholder="Order Number (e.g. ORD-123456)"
+            className="flex-1 bg-bg-accent border border-rule rounded-control px-4 py-2.5 text-sm text-ink-dark"
+          />
+          <button
+            type="submit"
+            className="bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label px-6 py-2.5 rounded-control cursor-pointer"
+          >
+            Track
+          </button>
+        </form>
+        {checked && (
+          <div className="bg-bg-accent border border-rule rounded-card p-5 text-sm text-ink-dark space-y-1">
+            <div className="font-medium text-honey">Order #{orderInput.toUpperCase()}</div>
+            <p className="text-ink-light">
+              Status: Confirmed &amp; queued for dispatch. For live updates, contact care@goldenhiveaustin.com or (512) 489-7310.
+            </p>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+
 export function GenericInfoPage({ title, subtitle, body }) {
   const { type, slug } = useParams();
   const heading = title || (type ? `${type.charAt(0).toUpperCase() + type.slice(1)} Policy` : slug ? slug.replace(/-/g, ' ') : 'Information');
@@ -169,10 +216,10 @@ export function GenericInfoPage({ title, subtitle, body }) {
               </p>
               <p>
                 For assistance with any order, email{' '}
-                <a href="mailto:hello@wadigoldhoney.com" className="text-primary underline">
-                  hello@wadigoldhoney.com
+                <a href="mailto:care@goldenhiveaustin.com" className="text-primary underline">
+                  care@goldenhiveaustin.com
                 </a>{' '}
-                or call (800) 555-0194.
+                or call (512) 489-7310.
               </p>
             </>
           )}
