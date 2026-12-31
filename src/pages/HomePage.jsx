@@ -47,7 +47,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-ink max-w-xl leading-relaxed">
-              Unirrigated highland groves yield a scarce, mineral-rich nectar — cold-spun raw and shipped fresh from Austin, TX.
+              Unirrigated highland groves yield a scarce, mineral-rich nectar — cold-spun raw and shipped directly from Yemen.
             </p>
 
             <div>
@@ -108,7 +108,7 @@ export default function HomePage() {
               <span className="w-9 h-9 rounded-full bg-honey-wash flex items-center justify-center text-honey shrink-0">
                 <Truck className="w-4 h-4" />
               </span>
-              <span className="label text-ink-dark">Ships from Austin, TX</span>
+              <span className="label text-ink-dark">Ships directly from Yemen</span>
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
