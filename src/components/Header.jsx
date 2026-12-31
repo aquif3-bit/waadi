@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Globe, ChevronDown, User, Search, ShoppingBag } from 'lucide-react';
+import { Menu, X, Globe, ChevronDown, Search, ShoppingBag, PackageSearch } from 'lucide-react';
 import { LANGUAGES, CURRENCIES } from '../data/siteData';
 import { useStore } from '../context/StoreContext';
 
@@ -104,9 +104,11 @@ export default function Header() {
 
           <Link
             to="/track-order"
-            className="inline-flex items-center px-3 py-1.5 rounded-control border border-honey/50 text-xs font-medium text-honey hover:bg-honey-wash transition-colors whitespace-nowrap"
+            title="Track Order"
+            className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-control border border-honey/40 text-[11px] font-medium text-honey hover:bg-honey-wash transition-colors whitespace-nowrap"
           >
-            Track Order
+            <PackageSearch className="w-3.5 h-3.5" />
+            <span>Track</span>
           </Link>
 
           <button
@@ -150,6 +152,15 @@ export default function Header() {
                 {item.label}
               </NavLink>
             ))}
+            <NavLink
+              to="/track-order"
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `label py-1.5 ${isActive ? 'text-primary' : 'text-honey'}`
+              }
+            >
+              Track Order
+            </NavLink>
           </nav>
         </div>
       )}
