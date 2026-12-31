@@ -206,7 +206,7 @@ export default function ProductDetailPage() {
                 <Check className="w-3.5 h-3.5 text-primary" /> Lab tested
               </div>
               <div className="flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-primary" /> Ships from Austin
+                <Check className="w-3.5 h-3.5 text-primary" /> Ships from Yemen
               </div>
             </div>
           </div>
