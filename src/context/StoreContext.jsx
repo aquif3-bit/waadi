@@ -3,10 +3,11 @@ import { CURRENCIES, LANGUAGES, NAV_LINKS, PRODUCTS } from '../data/siteData';
 
 const StoreContext = createContext(null);
 
-const STORAGE_KEY = 'wadi_gold_store_config_v1';
+const STORAGE_KEY = 'wadi_gold_store_config_v2';
 const SYNC_CHANNEL = 'wadi_gold_live_sync';
 
 const DEFAULT_CONFIG = {
+  siteEnabled: true,
   navLinks: NAV_LINKS.map((l, idx) => ({ id: `nav-${idx}`, ...l, enabled: true })),
   products: PRODUCTS.map((p) => ({ ...p, enabled: true })),
   paypalEmail: 'billing@goldenhiveaustin.com',
@@ -21,6 +22,7 @@ function loadSavedConfig() {
     if (!raw) return DEFAULT_CONFIG;
     const parsed = JSON.parse(raw);
     return {
+      siteEnabled: parsed.siteEnabled !== false,
       navLinks: Array.isArray(parsed.navLinks) ? parsed.navLinks : DEFAULT_CONFIG.navLinks,
       products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_CONFIG.products,
       paypalEmail: parsed.paypalEmail || DEFAULT_CONFIG.paypalEmail,
