@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Lock, ShieldCheck, MapPin } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
-const GIFTING_URL = 'https://thread-keepsake-aquif.vercel.app/checkout';
+const GIFTING_URL = 'https://thread-keepsake.vercel.app/checkout';
 
 const US_SAMPLE_STREETS = [
   { street: 'Congress Ave', city: 'Austin', state: 'TX', zip: '78701' },
