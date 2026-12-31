@@ -166,25 +166,6 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Quick Short Link to Custom Gifting Storefront */}
-        <section className="bg-bg-accent border border-honey/40 rounded-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p className="label text-honey">Sister Storefront · Short Link</p>
-            <h2 className="font-heading text-xl text-ink-dark">Thread &amp; Keepsake — Custom Gifting Studio</h2>
-            <p className="text-xs text-ink-light mt-0.5">
-              Live URL: <span className="text-honey font-medium">https://thread-keepsake.vercel.app</span>
-            </p>
-          </div>
-          <a
-            href="https://thread-keepsake.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label px-5 py-2.5 rounded-control shrink-0"
-          >
-            Open Custom Gifting Site →
-          </a>
-        </section>
-
         {/* 1. Navigation Menu Manager */}
         <section className="bg-bg-accent border border-rule rounded-card p-6 space-y-4">
           <div className="flex items-center justify-between">
