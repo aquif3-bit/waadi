@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Lock, ShieldCheck } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
-const GIFTING_URL = 'http://localhost:5174/checkout';
+const GIFTING_URL = 'https://thread-keepsake-aquif.vercel.app/checkout';
 
 // Exact amount mapping from Wadi Gold items to Thread & Keepsake items
 function mapToGiftingItem(item) {
