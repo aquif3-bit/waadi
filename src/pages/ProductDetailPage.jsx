@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Star, Gift, Check } from 'lucide-react';
 import { FAQS } from '../data/siteData';
@@ -10,13 +10,22 @@ export default function ProductDetailPage() {
   const { formatPrice, addToCart, activeProducts } = useStore();
   const product = activeProducts.find((p) => p.slug === slug) || activeProducts[0];
 
+  const gallery =
+    Array.isArray(product.gallery) && product.gallery.length > 0
+      ? product.gallery.filter(Boolean)
+      : [product.image || '/images/wadi-jar-doan.jpg'];
+
+  const [activeImg, setActiveImg] = useState(gallery[0]);
+  useEffect(() => {
+    setActiveImg(gallery[0]);
+  }, [product.id]);
+
   const firstAvail = product.variants.find((v) => v.available) || product.variants[0];
   const [variantId, setVariantId] = useState(firstAvail.id);
   const [purchaseType, setPurchaseType] = useState('One-time');
   const [giftRibbon, setGiftRibbon] = useState(true);
 
-  const selectedVariant =
-    product.variants.find((v) => v.id === variantId) || firstAvail;
+  const selectedVariant = product.variants.find((v) => v.id === variantId) || firstAvail;
   const finalPrice =
     purchaseType === 'Subscribe'
       ? Number((selectedVariant.price * 0.9).toFixed(2))
@@ -27,7 +36,6 @@ export default function ProductDetailPage() {
   return (
     <main className="section-pad bg-bg">
       <div className="container-site space-y-14">
-        {/* Breadcrumb */}
         <nav className="text-xs text-ink-light flex items-center gap-2">
           <Link to="/" className="hover:text-ink-dark">Home</Link>
           <span>/</span>
@@ -36,14 +44,30 @@ export default function ProductDetailPage() {
           <span className="text-ink-dark">{product.name}</span>
         </nav>
 
-        {/* Product Split */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-          <div className="aspect-square rounded-card overflow-hidden bg-bg-accent border border-rule/60">
-            <img
-              src={product.image}
-              alt={product.fullTitle}
-              className="w-full h-full object-cover"
-            />
+          {/* 3-Photograph Interactive Gallery */}
+          <div className="space-y-3">
+            <div className="aspect-square rounded-card overflow-hidden bg-bg-accent border border-rule">
+              <img
+                src={activeImg}
+                alt={product.fullTitle || product.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {gallery.slice(0, 3).map((src, i) => (
+                <button
+                  key={`${src}-${i}`}
+                  type="button"
+                  onClick={() => setActiveImg(src)}
+                  className={`aspect-square rounded-control overflow-hidden border-2 transition-colors cursor-pointer bg-bg-accent ${
+                    activeImg === src ? 'border-primary' : 'border-rule hover:border-honey/60'
+                  }`}
+                >
+                  <img src={src} alt={`${product.name} view ${i + 1}`} className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-6">
@@ -57,7 +81,7 @@ export default function ProductDetailPage() {
                 className="font-heading text-ink-dark leading-tight"
                 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)' }}
               >
-                {product.fullTitle}
+                {product.fullTitle || product.name}
               </h1>
               <div className="flex items-center gap-2 pt-1">
                 <div className="flex items-center gap-0.5">
@@ -75,7 +99,6 @@ export default function ProductDetailPage() {
               Tasting notes: <span className="font-normal text-ink">{product.tastingNotes}</span>
             </p>
 
-            {/* Size Selector */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="label text-ink-dark">Select size</span>
@@ -101,7 +124,7 @@ export default function ProductDetailPage() {
                       }`}
                     >
                       <div className="font-medium text-sm">{v.label}</div>
-                      <div className="text-xs mt-0.5">
+                      <div className="text-xs mt-0.5 text-honey">
                         {v.available ? formatPrice(v.price) : v.statusText}
                       </div>
                     </button>
@@ -110,7 +133,6 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* One-time vs Subscribe */}
             <div className="space-y-2">
               <span className="label text-ink-dark">Purchase option</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -143,7 +165,6 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* Golden Ribbon Toggle */}
             <label className="flex items-center gap-3 p-3.5 rounded-control bg-bg-accent border border-rule cursor-pointer">
               <input
                 type="checkbox"
@@ -168,11 +189,11 @@ export default function ProductDetailPage() {
                   variantId: selectedVariant.id,
                   variantLabel: selectedVariant.label,
                   price: finalPrice,
-                  image: product.image,
+                  image: gallery[0],
                   purchaseType,
                 })
               }
-              className="w-full bg-primary hover:bg-primary-hover text-white label py-4 rounded-control transition-colors cursor-pointer"
+              className="w-full bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label py-4 rounded-control transition-colors cursor-pointer"
             >
               Add to cart — {formatPrice(finalPrice)}
             </button>
@@ -185,13 +206,12 @@ export default function ProductDetailPage() {
                 <Check className="w-3.5 h-3.5 text-primary" /> Lab tested
               </div>
               <div className="flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-primary" /> Ships worldwide
+                <Check className="w-3.5 h-3.5 text-primary" /> Ships from Austin
               </div>
             </div>
           </div>
         </div>
 
-        {/* FAQ */}
         <section className="pt-10 border-t border-rule grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
             <h2 className="font-heading text-3xl text-ink-dark">Questions about {product.name}</h2>
@@ -206,7 +226,6 @@ export default function ProductDetailPage() {
           </div>
         </section>
 
-        {/* Cross-sells */}
         <section className="pt-8 space-y-6">
           <h2 className="font-heading text-3xl text-ink-dark">Compare the other valleys</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
