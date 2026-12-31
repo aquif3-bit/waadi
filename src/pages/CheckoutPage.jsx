@@ -395,35 +395,6 @@ export default function CheckoutPage() {
               <h2 className="font-heading text-2xl text-ink-dark">Shipping &amp; Tracking</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs label text-ink-light mb-1.5">Country / Region</label>
-                  <select
-                    value={customer.country}
-                    onChange={(e) => {
-                      const nextC = e.target.value;
-                      const cMeta = ALL_COUNTRIES.find((c) => c.code === nextC);
-                      const cObj = COUNTRY_DATA[nextC] || COUNTRY_DATA.worldwide;
-                      const first = cObj.streets?.[0];
-                      setCustomer((prev) => ({
-                        ...prev,
-                        country: nextC,
-                        phoneCode: cMeta ? cMeta.dial : cObj.phoneCode || '+1',
-                        city: first ? first.city : '',
-                        state: first ? first.state : '',
-                        zip: first ? first.zip : '',
-                      }));
-                      setPinMatchedState(first ? `Matched state: ${first.state}` : '');
-                    }}
-                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                  >
-                    {ALL_COUNTRIES.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="sm:col-span-2">
                   <label className="block text-xs label text-ink-light mb-1.5">Full Name</label>
                   <input
                     type="text"
@@ -472,8 +443,132 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                <div className="sm:col-span-2">
+                  <label className="block text-xs label text-ink-light mb-1.5">Country / Region</label>
+                  <select
+                    value={customer.country}
+                    onChange={(e) => {
+                      const nextC = e.target.value;
+                      const cMeta = ALL_COUNTRIES.find((c) => c.code === nextC);
+                      const cObj = COUNTRY_DATA[nextC] || COUNTRY_DATA.worldwide;
+                      const first = cObj.streets?.[0];
+                      setCustomer((prev) => ({
+                        ...prev,
+                        country: nextC,
+                        phoneCode: cMeta ? cMeta.dial : cObj.phoneCode || '+1',
+                        city: first ? first.city : '',
+                        state: first ? first.state : '',
+                        zip: first ? first.zip : '',
+                      }));
+                      setPinMatchedState(first ? `Matched state: ${first.state}` : '');
+                    }}
+                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                  >
+                    {ALL_COUNTRIES.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs label text-ink-light mb-1.5">State / Region</label>
+                    <div className="space-y-1.5">
+                      {countryStates.length > 0 && (
+                        <select
+                          aria-label="Select state"
+                          value={selectedStateObj ? selectedStateObj.name : '__custom__'}
+                          onChange={(e) => {
+                            if (e.target.value !== '__custom__') {
+                              handleStateChange(e.target.value);
+                              setCustomer((prev) => ({ ...prev, city: '' }));
+                            }
+                          }}
+                          className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
+                        >
+                          <option value="__custom__">Select a state...</option>
+                          {countryStates.map((st) => (
+                            <option key={st.isoCode} value={st.name}>
+                              {st.name}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                      <input
+                        type="text"
+                        required
+                        list="wg-state-list"
+                        value={customer.state}
+                        onChange={(e) => handleStateChange(e.target.value)}
+                        placeholder="Type or select state..."
+                        className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                      />
+                      <datalist id="wg-state-list">
+                        {countryStates.map((st) => (
+                          <option key={st.isoCode} value={st.name} />
+                        ))}
+                      </datalist>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs label text-ink-light mb-1.5">City</label>
+                    <div className="space-y-1.5">
+                      {countryCities.length > 0 && (
+                        <select
+                          aria-label="Select city"
+                          value={
+                            countryCities.some((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase())
+                              ? countryCities.find((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase()).name
+                              : '__custom__'
+                          }
+                          onChange={(e) => {
+                            if (e.target.value !== '__custom__') handleCitySelect(e.target.value);
+                          }}
+                          className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
+                        >
+                          <option value="__custom__">Select a city...</option>
+                          {countryCities.slice(0, 1500).map((c, idx) => (
+                            <option key={`${c.name}-${c.stateCode}-${idx}`} value={c.name}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                      <input
+                        type="text"
+                        required
+                        list="wg-city-list"
+                        value={customer.city}
+                        onChange={(e) => handleCitySelect(e.target.value)}
+                        placeholder="Type or select city..."
+                        className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                      />
+                      <datalist id="wg-city-list">
+                        {countryCities.slice(0, 1500).map((c, idx) => (
+                          <option key={`${c.name}-${idx}`} value={c.name} />
+                        ))}
+                      </datalist>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs label text-ink-light mb-1.5">{activeCountry.postalLabel}</label>
+                  <input
+                    type="text"
+                    required
+                    value={customer.zip}
+                    onChange={(e) => handlePostalChange(e.target.value)}
+                    placeholder="PIN / ZIP"
+                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                  />
+                </div>
+
                 <div className="sm:col-span-2 relative">
-                  <label className="block text-xs label text-ink-light mb-1.5">Street Address</label>
+                  <label className="block text-xs label text-ink-light mb-1.5">Full Street Address</label>
                   <input
                     type="text"
                     required
@@ -514,91 +609,6 @@ export default function CheckoutPage() {
                       ))}
                     </ul>
                   )}
-                </div>
-
-                <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs label text-ink-light mb-1.5">State / Region ({countryStates.length})</label>
-                    <div className="space-y-1.5">
-                      {countryStates.length > 0 && (
-                        <select
-                          aria-label="Select state"
-                          value={selectedStateObj ? selectedStateObj.name : '__custom__'}
-                          onChange={(e) => {
-                            if (e.target.value !== '__custom__') {
-                              handleStateChange(e.target.value);
-                              setCustomer((prev) => ({ ...prev, city: '' }));
-                            }
-                          }}
-                          className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
-                        >
-                          <option value="__custom__">Select a state ({countryStates.length})...</option>
-                          {countryStates.map((st) => (
-                            <option key={st.isoCode} value={st.name}>
-                              {st.name} ({st.isoCode})
-                            </option>
-                          ))}
-                        </select>
-                      )}
-                      <input
-                        type="text"
-                        required
-                        value={customer.state}
-                        onChange={(e) => handleStateChange(e.target.value)}
-                        placeholder="State / Region"
-                        className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs label text-ink-light mb-1.5">
-                      City ({countryCities.length} {selectedStateObj ? `in ${selectedStateObj.isoCode}` : 'available'})
-                    </label>
-                    <div className="space-y-1.5">
-                      {countryCities.length > 0 && (
-                        <select
-                          aria-label="Select city"
-                          value={
-                            countryCities.some((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase())
-                              ? countryCities.find((c) => c.name.toLowerCase() === (customer.city || '').toLowerCase()).name
-                              : '__custom__'
-                          }
-                          onChange={(e) => {
-                            if (e.target.value !== '__custom__') handleCitySelect(e.target.value);
-                          }}
-                          className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
-                        >
-                          <option value="__custom__">Select a city ({countryCities.length})...</option>
-                          {countryCities.slice(0, 1500).map((c, idx) => (
-                            <option key={`${c.name}-${c.stateCode}-${idx}`} value={c.name}>
-                              {c.name} ({c.stateCode})
-                            </option>
-                          ))}
-                        </select>
-                      )}
-                      <input
-                        type="text"
-                        required
-                        value={customer.city}
-                        onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
-                        placeholder="City"
-                        className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="block text-xs label text-ink-light mb-1.5">{activeCountry.postalLabel}</label>
-                  <input
-                    type="text"
-                    required
-                    value={customer.zip}
-                    onChange={(e) => handlePostalChange(e.target.value)}
-                    placeholder="PIN / ZIP"
-                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                  />
                 </div>
                 {pinMatchedState && (
                   <div className="sm:col-span-2 flex items-center gap-1.5 text-xs text-honey">
