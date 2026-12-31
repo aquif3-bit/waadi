@@ -15,7 +15,7 @@ export default function Footer() {
             <h3 className="font-heading text-xl text-honey tracking-wide">Wadi Gold</h3>
             <p className="text-inverse-ink-light leading-relaxed max-w-sm">
               Single-valley raw mountain honey from Wadi Doan, Marib, and Haraz. Independently lab-verified
-              and dispatched fresh from our climate-controlled Austin, Texas warehouse.
+              and shipped directly from Yemen.
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export default function Footer() {
                 to="/testing#only"
                 className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-rule text-[11px] text-white/90 hover:border-honey/60"
               >
-                <span>Direct from Austin, TX</span>
+                <span>Shipped Directly from Yemen</span>
               </Link>
             </div>
           </div>
