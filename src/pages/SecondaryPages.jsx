@@ -15,7 +15,7 @@ export function GiftsPage() {
               Gifting, the Yemeni way
             </h1>
             <p className="text-base text-ink leading-relaxed">
-              Every Wadi Gold presentation box includes complimentary copper-gold ribbon wrapping and a handwritten card, shipped direct from Austin, TX.
+              Every Wadi Gold presentation box includes complimentary copper-gold ribbon wrapping and a handwritten card, shipped directly from Yemen.
             </p>
           </div>
           <img
@@ -134,7 +134,7 @@ export function BulkPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-rule">
             <div>
               <div className="font-heading text-3xl text-ink-dark">{formatPrice(BULK_GALLON.price)}</div>
-              <div className="text-xs text-ink-light">Insured air freight from Austin, TX</div>
+              <div className="text-xs text-ink-light">Insured air freight shipped directly from Yemen</div>
             </div>
             <button
               type="button"
