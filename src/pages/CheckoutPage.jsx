@@ -40,18 +40,36 @@ function mapToGiftingItem(item) {
 
 export default function CheckoutPage() {
   const { cart, cartSubtotal, formatPrice, siteConfig, clearCart } = useStore();
-  const [customer, setCustomer] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    address: '',
-    city: '',
-    state: '',
-    zip: '',
+  const [cachedName, setCachedName] = useState('');
+  const [customer, setCustomer] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('wg_last_customer_v1') || 'null');
+      if (saved && saved.fullName) return saved;
+    } catch {
+      // ignore
+    }
+    return {
+      fullName: '',
+      email: '',
+      phone: '',
+      address: '',
+      city: '',
+      state: '',
+      zip: '',
+    };
   });
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const timerRef = useRef(null);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('wg_last_customer_v1') || 'null');
+      if (saved && saved.fullName) setCachedName(saved.fullName);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     const q = customer.address.trim();
@@ -76,6 +94,14 @@ export default function CheckoutPage() {
         label: `${houseNum} ${s.street}, ${s.city}, ${s.state} ${s.zip}`,
       }));
     setSuggestions(localMatches);
+    if (localMatches.length > 0 && streetPart.length >= 3) {
+      setCustomer((prev) => ({
+        ...prev,
+        city: localMatches[0].city,
+        state: localMatches[0].state,
+        zip: localMatches[0].zip,
+      }));
+    }
 
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(async () => {
@@ -114,6 +140,11 @@ export default function CheckoutPage() {
 
   const handlePayPalCheckout = (e) => {
     e.preventDefault();
+    try {
+      localStorage.setItem('wg_last_customer_v1', JSON.stringify(customer));
+    } catch {
+      // ignore
+    }
     const orderId = `WG-${Math.floor(100000 + Math.random() * 900000)}`;
     try {
       const existing = JSON.parse(localStorage.getItem('wg_saved_orders_v1') || '[]');
@@ -164,6 +195,11 @@ export default function CheckoutPage() {
             className="lg:col-span-7 bg-bg-accent border border-rule rounded-card p-6 sm:p-8 space-y-6"
           >
             <div className="space-y-4">
+              {cachedName && (
+                <div className="bg-honey-wash border border-honey/40 rounded-control px-4 py-2.5 text-sm text-honey font-medium">
+                  Welcome back, {cachedName}! Your last saved address is ready below.
+                </div>
+              )}
               <h2 className="font-heading text-2xl text-ink-dark">US Shipping &amp; Tracking</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="sm:col-span-2">
