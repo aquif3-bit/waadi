@@ -19,7 +19,7 @@ export default function ShopPage() {
             Single-valley Yemeni honey, bottled raw
           </h1>
           <p className="text-base text-ink leading-relaxed">
-            Cold-spun from rain-fed Sidr groves in Wadi Doan, Marib, and Haraz — lab-verified and shipped from Austin, TX.
+            Cold-spun from rain-fed groves in Wadi Doan, Marib, and Haraz — lab-verified and shipped from Austin, TX.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export default function ShopPage() {
               <div className="pt-1 flex items-center gap-4">
                 <span className="font-medium text-ink-dark">From {formatPrice(238)}</span>
                 <Link
-                  to="/tasting-set"
+                  to="/flight"
                   className="bg-primary hover:bg-primary-hover text-white label px-5 py-2.5 rounded-control"
                 >
                   Choose size
@@ -64,7 +64,7 @@ export default function ShopPage() {
                 {formatPrice(BULK_GALLON.price)}
               </span>
               <Link
-                to="/bulk-sidr-honey"
+                to="/wholesale"
                 className="bg-primary hover:bg-primary-hover text-white label px-5 py-2.5 rounded-control"
               >
                 View wholesale
@@ -76,19 +76,19 @@ export default function ShopPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-rule">
           <div className="border border-rule rounded-card p-6 flex items-center justify-between gap-4">
             <div>
-              <h3 className="font-heading text-xl text-ink-dark">Wild Sidr Botanical Leaves</h3>
+              <h3 className="font-heading text-xl text-ink-dark">Wild Mountain Botanical Leaves</h3>
               <p className="text-sm text-ink mt-1">
-                Sun-dried Yemeni Ziziphus spina-christi leaves for tea &amp; infusions. From {formatPrice(8.5)}
+                Sun-dried Yemeni botanical leaves for tea &amp; infusions. From {formatPrice(8.5)}
               </p>
             </div>
             <button
               type="button"
               onClick={() =>
                 addToCart({
-                  id: 'sidr-leaves',
-                  slug: 'sidr-leaves',
-                  name: 'Wild Sidr Leaves',
-                  fullTitle: 'Wadi Gold — Wild Sidr Botanical Leaves',
+                  id: 'botanical-leaves',
+                  slug: 'botanical-leaves',
+                  name: 'Wild Botanical Leaves',
+                  fullTitle: 'Wadi Gold — Wild Mountain Botanical Leaves',
                   variantId: 'leaves-100g',
                   variantLabel: '100g Pouch',
                   price: 8.5,
