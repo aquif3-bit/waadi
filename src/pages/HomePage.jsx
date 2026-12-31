@@ -24,7 +24,7 @@ export default function HomePage() {
       <section className="relative min-h-[21rem] sm:min-h-[26rem] md:min-h-[32rem] flex items-center overflow-hidden bg-inverse-bg-accent">
         <img
           src="/images/wadi-hero.jpg"
-          alt="Raw golden Yemeni Sidr honeycomb dripping amber honey"
+          alt="Raw golden Yemeni honeycomb dripping amber honey"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
@@ -43,11 +43,11 @@ export default function HomePage() {
               className="font-heading text-white font-light tracking-tight"
               style={{ fontSize: 'clamp(1.95rem, 5vw, 3.4rem)', lineHeight: 1.06 }}
             >
-              Pure Yemeni Sidr honey, bottled by valley
+              Pure Yemeni mountain honey, bottled by valley
             </h1>
 
             <p className="text-base sm:text-lg text-ink max-w-xl leading-relaxed">
-              Unirrigated mountain Sidr trees yield a scarce, mineral-rich nectar — cold-spun raw and shipped fresh from Austin, TX.
+              Unirrigated highland groves yield a scarce, mineral-rich nectar — cold-spun raw and shipped fresh from Austin, TX.
             </p>
 
             <div>
@@ -116,7 +116,7 @@ export default function HomePage() {
                 <Droplets className="w-4 h-4" />
               </span>
               <Link
-                to="/how-we-vet-our-honey"
+                to="/testing"
                 className="label text-ink-dark underline underline-offset-4 hover:text-primary transition-colors"
               >
                 US &amp; origin lab tested
@@ -148,7 +148,7 @@ export default function HomePage() {
           </div>
 
           <Link
-            to="/tasting-set"
+            to="/flight"
             className="mt-8 flex items-center justify-between gap-4 bg-bg-warm hover:bg-bg-accent border border-rule rounded-card p-4 sm:p-5 transition-colors group"
           >
             <div className="flex items-center gap-4">
@@ -205,7 +205,7 @@ export default function HomePage() {
 
               <div className="space-y-3 text-sm">
                 <p className="text-white leading-relaxed">
-                  &ldquo;Nothing in my pantry compares to cold-spun Yemeni Sidr — one spoonful of Doan Reserve transforms a cheese board or morning espresso.&rdquo;
+                  &ldquo;Nothing in my pantry compares to cold-spun Yemeni mountain honey — one spoonful of Doan Reserve transforms a cheese board or morning espresso.&rdquo;
                 </p>
                 <p className="text-xs text-ink-light leading-relaxed">
                   <span className="text-honey font-medium">Chef Marcus Vance</span> · Culinary Director, Austin, TX
@@ -332,13 +332,13 @@ export default function HomePage() {
               </h2>
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
-                  to="/how-we-vet-our-honey"
+                  to="/testing"
                   className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label px-7 py-3.5 rounded-control transition-colors"
                 >
                   Our testing process
                 </Link>
                 <Link
-                  to="/harvests"
+                  to="/records"
                   className="text-sm font-medium text-honey underline underline-offset-4 hover:text-primary-hover transition-colors"
                 >
                   View batch records
@@ -348,7 +348,7 @@ export default function HomePage() {
 
             <div className="space-y-4">
               {[
-                { num: '1', title: 'Rain-fed groves', desc: 'Wild Sidr trees in Wadi Doan, Marib, and Haraz with zero sugar feeding.' },
+                { num: '1', title: 'Rain-fed groves', desc: 'Wild mountain groves in Wadi Doan, Marib, and Haraz with zero sugar feeding.' },
                 { num: '2', title: 'Cold-spun extraction', desc: 'Gravity-strained from traditional clay hives without heat or fine filtration.' },
                 { num: '3', title: 'Independent US & origin lab', desc: 'Pollen microscopy, moisture, and HMF verified before sealing in Austin, TX.' },
               ].map((step) => (
