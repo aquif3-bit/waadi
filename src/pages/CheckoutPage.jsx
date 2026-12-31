@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, ShieldCheck, MapPin, CheckCircle2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { ALL_COUNTRIES } from '../data/countries';
 
 const GIFTING_URL = 'https://thread-keepsake.vercel.app/checkout';
 
@@ -359,12 +360,13 @@ export default function CheckoutPage() {
                     value={customer.country}
                     onChange={(e) => {
                       const nextC = e.target.value;
+                      const cMeta = ALL_COUNTRIES.find((c) => c.code === nextC);
                       const cObj = COUNTRY_DATA[nextC] || COUNTRY_DATA.worldwide;
                       const first = cObj.streets?.[0];
                       setCustomer((prev) => ({
                         ...prev,
                         country: nextC,
-                        phoneCode: cObj.phoneCode || prev.phoneCode || '+1',
+                        phoneCode: cMeta ? cMeta.dial : cObj.phoneCode || '+1',
                         city: first ? first.city : '',
                         state: first ? first.state : '',
                         zip: first ? first.zip : '',
@@ -373,9 +375,9 @@ export default function CheckoutPage() {
                     }}
                     className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
                   >
-                    {Object.entries(COUNTRY_DATA).map(([code, info]) => (
-                      <option key={code} value={code}>
-                        {info.name}
+                    {ALL_COUNTRIES.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.name}
                       </option>
                     ))}
                   </select>
@@ -411,11 +413,11 @@ export default function CheckoutPage() {
                       aria-label="Country calling code"
                       value={customer.phoneCode || '+1'}
                       onChange={(e) => setCustomer({ ...customer, phoneCode: e.target.value })}
-                      className="bg-bg border border-rule rounded-control px-2 py-2.5 text-xs text-ink-dark focus:outline-none focus:border-primary shrink-0"
+                      className="bg-bg border border-rule rounded-control px-2 py-2.5 text-xs text-ink-dark focus:outline-none focus:border-primary shrink-0 max-w-[140px]"
                     >
-                      {PHONE_CODES.map((pc) => (
-                        <option key={`${pc.code}-${pc.label}`} value={pc.code}>
-                          {pc.label}
+                      {ALL_COUNTRIES.map((c) => (
+                        <option key={`${c.code}-${c.dial}`} value={c.dial}>
+                          {c.code.toUpperCase()} ({c.dial})
                         </option>
                       ))}
                     </select>
