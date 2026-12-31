@@ -31,9 +31,9 @@ export function VettingPage() {
         </div>
 
         <div id="only" className="border-t border-rule pt-6 space-y-2">
-          <h2 className="font-heading text-2xl text-ink-dark">Direct from Austin, Texas</h2>
+          <h2 className="font-heading text-2xl text-ink-dark">Shipped Directly from Yemen</h2>
           <p className="text-sm text-ink leading-relaxed">
-            Wadi Gold never sells through third-party marketplace warehouses. Every jar is stored in our climate-controlled Austin facility and shipped straight to your door.
+            Wadi Gold never sells through third-party marketplace warehouses. Every jar is packed at origin and shipped directly from Yemen to your door.
           </p>
         </div>
       </div>
@@ -285,7 +285,7 @@ export function GenericInfoPage({ title, subtitle, body }) {
           {body || (
             <>
               <p>
-                Every jar of Wadi Gold honey is backed by our 30-day happiness guarantee, fast US shipping from Austin, TX, and independent lab verification.
+                Every jar of Wadi Gold honey is backed by our 30-day happiness guarantee, direct international shipping from Yemen, and independent lab verification.
               </p>
               <p>
                 For assistance with any order, email{' '}
