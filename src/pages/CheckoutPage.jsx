@@ -476,14 +476,48 @@ export default function CheckoutPage() {
 
                 <div>
                   <label className="block text-xs label text-ink-light mb-1.5">City</label>
-                  <input
-                    type="text"
-                    required
-                    value={customer.city}
-                    onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
-                    placeholder="City"
-                    className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
-                  />
+                  <div className="space-y-1.5">
+                    {activeCountry.streets.length > 0 && (
+                      <select
+                        aria-label="Select city"
+                        value={
+                          activeCountry.streets.some((s) => s.city.toLowerCase() === (customer.city || '').toLowerCase())
+                            ? activeCountry.streets.find((s) => s.city.toLowerCase() === (customer.city || '').toLowerCase()).city
+                            : '__custom__'
+                        }
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          if (val === '__custom__') return;
+                          const match = activeCountry.streets.find((s) => s.city === val);
+                          if (match) {
+                            setCustomer((prev) => ({
+                              ...prev,
+                              city: match.city,
+                              state: match.state,
+                              zip: match.zip,
+                            }));
+                            setPinMatchedState(`Matched state: ${match.state}`);
+                          }
+                        }}
+                        className="w-full bg-bg border border-rule rounded-control px-3 py-2 text-xs text-ink-dark focus:outline-none focus:border-primary"
+                      >
+                        <option value="__custom__">Select a city (or type below)</option>
+                        {activeCountry.streets.map((s) => (
+                          <option key={s.city} value={s.city}>
+                            {s.city} ({s.state})
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                    <input
+                      type="text"
+                      required
+                      value={customer.city}
+                      onChange={(e) => setCustomer({ ...customer, city: e.target.value })}
+                      placeholder="City"
+                      className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark focus:outline-none focus:border-primary"
+                    />
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
