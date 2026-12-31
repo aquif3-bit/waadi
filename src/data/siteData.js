@@ -102,7 +102,7 @@ export const BULK_GALLON = {
   id: 'bulk-gallon',
   name: '7 kg (15.4 lb) Family & Chef Tin',
   price: 1240.0,
-  deliveryNote: 'Dispatched via insured air freight from our Austin, TX facility',
+  deliveryNote: 'Dispatched via insured air freight directly from Yemen',
 };
 
 export const REVIEWS = [
@@ -112,7 +112,7 @@ export const REVIEWS = [
     badge: 'Austin, TX · Verified Buyer',
     product: 'Doan Reserve',
     productSlug: '/products/doan-reserve-honey',
-    quote: 'Thick, dark, and tastes like warm caramelized fig. Arrived in three days from their Texas warehouse.',
+    quote: 'Thick, dark, and tastes like warm caramelized fig. Worth the wait for direct shipping from Yemen.',
     rating: 5,
   },
   {
@@ -141,8 +141,8 @@ export const FAQS = [
     a: 'Wild mountain groves in Yemen’s arid valleys rely solely on seasonal rainfall. Because they bloom for only a few weeks each autumn, yields are small and extraordinarily concentrated.',
   },
   {
-    q: 'How do you ensure purity before shipping to US customers?',
-    a: 'Every harvest lot is tested for wildflower pollen dominance, low moisture, and zero heat damage (HMF), then inspected and bottled for our Austin, Texas fulfillment center.',
+    q: 'How long does shipping take from Yemen?',
+    a: 'All harvests are shipped directly from Yemen to ensure peak freshness and authenticity. Because orders travel internationally and clear customs, delivery may take additional time — we sincerely appreciate your patience while your jar is in transit.',
   },
   {
     q: 'Which valley should I try first?',
