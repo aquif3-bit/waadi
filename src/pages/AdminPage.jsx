@@ -3,9 +3,10 @@ import { Lock, Plus, Trash2, Save, RotateCcw, Eye, EyeOff, Check } from 'lucide-
 import { useStore } from '../context/StoreContext';
 
 const IMAGE_OPTIONS = [
-  { label: 'Doan Jar', value: '/images/wadi-jar-doan.jpg' },
-  { label: 'Marib Comb Jar', value: '/images/wadi-jar-marib.jpg' },
-  { label: 'Haraz Jar', value: '/images/wadi-jar-haraz.jpg' },
+  { label: 'Khalta 0.5 kg', value: '/images/khalta-500-1.jpg' },
+  { label: 'Khalta 1 kg', value: '/images/khalta-1kg-1.jpg' },
+  { label: 'Khalta 250g Course', value: '/images/khalta-250c-1.jpg' },
+  { label: 'Khalta 250g Direct', value: '/images/khalta-250d-1.jpg' },
   { label: 'Tasting Flight', value: '/images/wadi-tasting-flight.jpg' },
   { label: 'Gift Boxes', value: '/images/wadi-gifts.jpg' },
 ];
@@ -165,6 +166,27 @@ export default function AdminPage() {
             </button>
           </div>
         </div>
+
+        {/* 0. Website Power / Online Status */}
+        <section className="bg-bg-accent border border-rule rounded-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-heading text-2xl text-ink-dark">Website Online Status (Wadi Gold)</h2>
+            <p className="text-xs text-ink-light mt-0.5">
+              Turn OFF to block all public access with a &ldquo;This site can&rsquo;t be reached&rdquo; error. <code>/admin</code> remains accessible so you can turn it back ON.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDraft({ ...draft, siteEnabled: draft.siteEnabled === false ? true : false })}
+            className={`px-5 py-2.5 rounded-control text-xs font-semibold cursor-pointer shrink-0 ${
+              draft.siteEnabled !== false
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                : 'bg-red-600 text-white'
+            }`}
+          >
+            {draft.siteEnabled !== false ? 'Website is ON (Live)' : 'Website is OFF (Blocked)'}
+          </button>
+        </section>
 
         {/* 1. Navigation Menu Manager */}
         <section className="bg-bg-accent border border-rule rounded-card p-6 space-y-4">
