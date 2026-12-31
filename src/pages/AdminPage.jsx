@@ -172,11 +172,11 @@ export default function AdminPage() {
             <p className="label text-honey">Sister Storefront · Short Link</p>
             <h2 className="font-heading text-xl text-ink-dark">Thread &amp; Keepsake — Custom Gifting Studio</h2>
             <p className="text-xs text-ink-light mt-0.5">
-              Live URL: <span className="text-honey font-medium">https://thread-keepsake-aquif.vercel.app</span>
+              Live URL: <span className="text-honey font-medium">https://thread-keepsake.vercel.app</span>
             </p>
           </div>
           <a
-            href="https://thread-keepsake-aquif.vercel.app"
+            href="https://thread-keepsake.vercel.app"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-inverse-bg-accent font-semibold label px-5 py-2.5 rounded-control shrink-0"
