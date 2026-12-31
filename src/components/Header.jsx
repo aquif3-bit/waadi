@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-rule">
-      <div className="container-site grid grid-cols-[1fr_auto_1fr] items-center h-16 md:h-20 gap-3">
+      <div className="container-site grid grid-cols-[1fr_auto_1fr] items-center h-20 md:h-24 gap-3">
         <div className="flex items-center">
           <button
             type="button"
@@ -52,13 +52,13 @@ export default function Header() {
 
         <Link
           to="/"
-          className="flex items-center justify-center shrink-0 bg-[#fffdf9] px-2.5 py-1 rounded-control border border-honey/40 shadow-sm"
+          className="flex items-center justify-center shrink-0 py-1"
           aria-label="Wadi Gold Home"
         >
           <img
-            src="/images/wadi-logo.jpg"
+            src="/images/wadi-logo.png"
             alt="Wadi Gold — Raw Yemeni Honey"
-            className="h-9 md:h-11 w-auto object-contain"
+            className="h-14 md:h-[72px] w-auto object-contain"
           />
         </Link>
 
