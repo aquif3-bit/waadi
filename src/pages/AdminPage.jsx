@@ -22,7 +22,9 @@ export default function AdminPage() {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    if (username === 'admin' && password === 'password') {
+    const expectedUser = siteConfig.adminUsername || 'admin';
+    const expectedPass = siteConfig.adminPassword || 'password';
+    if (username === expectedUser && password === expectedPass) {
       setIsAuthed(true);
       setAuthError('');
       setDraft(JSON.parse(JSON.stringify(siteConfig)));
@@ -74,6 +76,7 @@ export default function AdminPage() {
           rating: 5.0,
           reviewCount: 42,
           stock500g: 25,
+          gallery: ['/images/wadi-jar-doan.jpg', '/images/wadi-hero.jpg', '/images/wadi-gifts.jpg'],
           enabled: true,
           variants: [
             { id: `${id}-small`, label: '250g', weight: '250g', price: 89.0, available: true },
@@ -411,12 +414,94 @@ export default function AdminPage() {
                     className="w-full bg-bg-accent border border-rule rounded-control px-3 py-2 text-sm text-ink-dark"
                   />
                 </div>
+
+                {/* 3-Photograph Gallery Upload & Edit */}
+                <div className="space-y-2 pt-2 border-t border-rule/60">
+                  <label className="block text-[11px] label text-honey">3-Photo Product Gallery (Upload or Edit URL)</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {[0, 1, 2].map((gIdx) => {
+                      const currentGallery = prod.gallery && prod.gallery.length === 3
+                        ? prod.gallery
+                        : [prod.image, '/images/wadi-hero.jpg', '/images/wadi-gifts.jpg'];
+                      const imgVal = currentGallery[gIdx] || prod.image;
+                      return (
+                        <div key={gIdx} className="bg-bg-accent border border-rule rounded-control p-2.5 space-y-2">
+                          <div className="flex items-center gap-2">
+                            <img src={imgVal} alt={`Gallery ${gIdx + 1}`} className="w-10 h-10 rounded object-cover shrink-0" />
+                            <span className="text-xs font-medium text-ink-dark">Photo {gIdx + 1}</span>
+                          </div>
+                          <input
+                            type="text"
+                            value={imgVal}
+                            onChange={(e) => {
+                              const next = [...draft.products];
+                              const g = [...currentGallery];
+                              g[gIdx] = e.target.value;
+                              next[idx].gallery = g;
+                              if (gIdx === 0) next[idx].image = e.target.value;
+                              setDraft({ ...draft, products: next });
+                            }}
+                            placeholder="Image URL"
+                            className="w-full bg-bg border border-rule rounded px-2 py-1 text-xs text-ink-dark"
+                          />
+                          <label className="block text-center bg-bg border border-dashed border-honey/50 hover:border-honey rounded px-2 py-1.5 text-[11px] text-honey cursor-pointer">
+                            Upload Photo {gIdx + 1}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (!file) return;
+                                const reader = new FileReader();
+                                reader.onload = () => {
+                                  const next = [...draft.products];
+                                  const g = [...currentGallery];
+                                  g[gIdx] = reader.result;
+                                  next[idx].gallery = g;
+                                  if (gIdx === 0) next[idx].image = reader.result;
+                                  setDraft({ ...draft, products: next });
+                                };
+                                reader.readAsDataURL(file);
+                              }}
+                            />
+                          </label>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 3. PayPal Settings */}
+        {/* 3. Admin Login Credentials */}
+        <section className="bg-bg-accent border border-rule rounded-card p-6 space-y-4">
+          <h2 className="font-heading text-2xl text-ink-dark">Admin Login Credentials</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs label text-ink-light mb-1.5">Admin Username</label>
+              <input
+                type="text"
+                value={draft.adminUsername || 'admin'}
+                onChange={(e) => setDraft({ ...draft, adminUsername: e.target.value })}
+                className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark"
+              />
+            </div>
+            <div>
+              <label className="block text-xs label text-ink-light mb-1.5">Admin Password</label>
+              <input
+                type="text"
+                value={draft.adminPassword || 'password'}
+                onChange={(e) => setDraft({ ...draft, adminPassword: e.target.value })}
+                className="w-full bg-bg border border-rule rounded-control px-3.5 py-2.5 text-sm text-ink-dark"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 4. PayPal Settings */}
         <section className="bg-bg-accent border border-rule rounded-card p-6 space-y-4">
           <h2 className="font-heading text-2xl text-ink-dark">PayPal-Only Checkout Link</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
